@@ -1,6 +1,6 @@
 kind: service
 # The compiler line this repository builds with: the looper runs its latest patch.
-tacplus: "2.6"
+tacplus: "2.7"
 language: rust
 # Rust crate is <last segment>-model, matching Cargo.toml (admiral-model).
 pkg: com.github.tacplusdev.admiral

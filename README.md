@@ -14,14 +14,17 @@ Design: tacplus-dev/roadmap `decisions/skipper-and-admiral-2026-11-01.md`. Rust.
 
 ## The service
 
-A tacplus Rust service, generated from `proto/services/admiral.proto` (`tacplus.yaml`; the release and build image
-pinned in `tacplus.lock`). It is a platform service, not tenant-owned: the operator runs one instance per
-deployment, as `/system/services/admiral`. Generated code goes to `target/generated-sources` and is never
-committed. Its one surface is the Skipper-Admiral stream (`admiral.Admiral/BrokerSkipperChannel`, #3), which the
+A tacplus Rust service, generated from `proto/services/admiral.proto` (`tacplus.yaml`: the compiler line, tacplus
+2.7; the release and build image pinned in `tacplus.lock`). It is a platform service, not tenant-owned: the
+operator runs one instance per deployment, as `/system/services/admiral`. Generated code goes to
+`target/generated-sources` and is never committed. Its one surface is the Skipper-Admiral stream (`admiral.Admiral/BrokerSkipperChannel`, #3), which the
 report intake serves (`src/intake.rs`, #2): only a tenant's Skipper may open it, the tenant is the Skipper's token's,
 each message is validated against the declared bounds, a report is screened again for secrets, other tenants'
 identifiers and users' identities (`src/screen.rs`) and held in memory, its highest revision, and every message is
-audited (log target `admiral::audit`, never a message's text).
+audited (log target `admiral::audit`, never a message's text). The generated server also serves the stream's
+rotating sibling, `admiral.AdmiralRotating` (tacplus-dev/tacplus#322): a Skipper on tacplus 2.7 opens the stream
+through it, and its logical stream outlives each token by make-before-break rotation; a Skipper on 2.6 opens the
+plain stream, which ends at its token's `exp`, and reconnects.
 
 **Triage** (#4, `src/core`, `src/advisor`): each report and each newer revision is triaged in the background, at most
 four at once. The advisor reads the report only inside a block keyed with a nonce drawn for that triage, and
