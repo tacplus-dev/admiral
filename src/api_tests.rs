@@ -327,3 +327,17 @@ async fn only_a_skipper_may_open_the_channel() {
         assert!(!open(subject, namespace, sub_type).await, "{subject} must be refused");
     }
 }
+
+// A Skipper on tacplus 2.7 opens the channel through its generated client's `rotation::RotatingChannel`, first on the
+// `admiral.AdmiralRotating` sibling, and falls back to the plain stream, ended at each token's exp, only when the
+// Admiral answers UNIMPLEMENTED (tacplus-dev/tacplus#322, #12). The generated ServiceManager serves the sibling of
+// every service whose paths it lists here, admitting each leg as the plain method's Authorizer does.
+#[test]
+fn the_admiral_serves_the_rotating_sibling_of_the_channel() {
+    assert!(
+        admiral_model::s2sm::ROTATING_RPC_PATHS.contains(&"/admiral.AdmiralRotating/BrokerSkipperChannel"),
+        "the generated ServiceManager must serve admiral.AdmiralRotating: {:?}",
+        admiral_model::s2sm::ROTATING_RPC_PATHS
+    );
+    assert!(admiral_model::s2sm::STREAMING_RPC_PATHS.contains(&CHANNEL));
+}
