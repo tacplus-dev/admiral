@@ -12,3 +12,4 @@ Append-only: add entries at the end, never edit or remove one (CI enforces it). 
 - 2026-11-21 looper issue The forge HTTP clients' X-Tacplus-Trace-Id header has no test (GitHub, GitLab) (#6)
 - 2026-11-23 looper issue Pinned images behind their lines: relock (tacplus.lock: tacplus 2.6.13 → 2.6.14, and 1 more) (#7)
 - 2026-11-23 looper issue Dependencies: url 2.5.8 (RUSTSEC-2026-0592, stack overflow in Url::origin on nested blob: URLs): update to 2.5.9, lockfile-only (#8)
+- 2026-11-30 looper issue Dependencies: curve25519-dalek 5.0.0 (RUSTSEC-2026-0620, AVX-512 scalar multiplication bug): update to 5.1.0, lockfile-only (#10)
