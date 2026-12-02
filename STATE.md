@@ -1,8 +1,8 @@
 # State: admiral
 
-Last updated: 2026-12-01 by the looper (#12, tacplus 2.7).
+Last updated: 2026-12-02 by the looper (#14, tacplus 2.8).
 
-**Version:** none released; tacplus 2.7.2 pinned (`tacplus.lock`, floor 2.7).
+**Version:** none released; tacplus 2.8.0 pinned (`tacplus.lock`, floor 2.8).
 
 **What works:** a tacplus Rust service in /system: proto package `admiral` (an empty Config and state root, not
 tenant-owned: one instance per deployment, `/system/services/admiral`), registered as service 109
@@ -10,7 +10,7 @@ tenant-owned: one instance per deployment, `/system/services/admiral`), register
 S2S stream only `skipper` may open, with its typed messages both ways (hello and resume cursors, the report and its
 revisions, progress stages, the Admiral's requests and the Skipper's answers), every field bounded; skipper#3 generates
 its client from it. The generated server also serves its rotating sibling, `admiral.AdmiralRotating` (tacplus 2.7,
-tacplus-dev/tacplus#322, #12), so a Skipper on 2.7 keeps one stream across its tokens. The intake serves it (#2,
+tacplus-dev/tacplus#322, #12), so a Skipper on 2.7 or later keeps one stream across its tokens. The intake serves it (#2,
 `src/intake.rs`): the tenant is the Skipper's verified token's namespace; the hello comes first and is answered with the
 reports the Admiral holds no record of and the updates the Skipper missed; a report is accepted, its highest revision
 held in memory (at most 4096 per tenant) with its first update, RECEIVED; a newer stream of a tenant replaces its open
@@ -46,4 +46,4 @@ so a deployment files nothing until then; the held reports and the symptom group
 send the reports again); no fleet routes `claude-fable-latest` yet, so hard triage keeps Opus's proposal (PROPOSALS.md);
 no rate limit or hello deadline on a stream (PROPOSALS.md); no release image, so no fleet runs it; no CI workflows (a
 person adds them: PROPOSALS.md); that a Skipper's stream outlives a token has not been seen after a deploy (skipper
-PROPOSALS.md); tacplus 2.8 is released and not yet the floor (PROPOSALS.md).
+PROPOSALS.md).
