@@ -40,7 +40,8 @@ async fn main() {
 }
 
 async fn run() -> Result<(), Box<dyn Error>> {
-    // ServiceManager::new() reads BOOTSTRAP_CONFIG, connects to kernel over mTLS, and returns once the
+    // ServiceManager::new() reads its config file (-c/--config, else the platform's fixed path: no environment variable
+    // names it since tacplus 2.8, tacplus-dev/tacplus#262), connects to kernel over mTLS, and returns once the
     // service has its /system identity and config. sm.run() then serves the generated gRPC surface and
     // blocks until shutdown.
     let sm = Arc::new(ServiceManager::new().await?);
