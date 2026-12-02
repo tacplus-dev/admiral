@@ -1,4 +1,4 @@
-# Pins for generated Rust: tacplus v2.7.2's example/proto/dependencies.yaml (tools and the rust section).
+# Pins for generated Rust: tacplus v2.8.0's example/proto/dependencies.yaml (tools and the rust section).
 tools:
     go: "1.23"
     java: "17"

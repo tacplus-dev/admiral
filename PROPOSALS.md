@@ -61,5 +61,3 @@ Loopers propose here; Jody decides, and an accepted proposal becomes a ROADMAP l
   tests and records each request's `X-Tacplus-Trace-Id`; `src/filing/credentials/tests.rs` keeps its own copy of the
   same request reader (`Apis`, `Seen`). Moving the credentials' fake onto `fake_api` (an answer that can fail with a
   status) would leave one reader to keep right.
-- **Floor tacplus 2.8** (#12): 2.8 is released (2026-12-01) and the floor follows the released line, but 2.8 changes
-  the chassis's config (tacplus-dev/tacplus#262), so the move from 2.7 is a step of its own, with tacplus-dev/skipper's.
